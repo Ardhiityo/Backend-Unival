@@ -29,24 +29,29 @@ export default function DialogUpdateService(props: Props) {
 
     const onSubmit = (data: UpdateServiceForm) => {
         setPending(true);
-        router.patch(`/services/${service.id}`, data, {
-            forceFormData: true,
-            onSuccess: () => {
-                toast.success('Service updated successfully');
-                reset();
-                setOpen(null);
+        router.post(`/services/${service.id}`,
+            {
+                ...data,
+                _method: 'PATCH',
             },
-            onError: (errors) => {
-                Object.entries(errors).forEach(([field, message]) =>
-                    setError(field as keyof UpdateServiceForm, {
-                        message,
-                    }),
-                );
-            },
-            onFinish: () => {
-                setPending(false);
-            },
-        });
+            {
+                forceFormData: true,
+                onSuccess: () => {
+                    toast.success('Service updated successfully');
+                    reset();
+                    setOpen(null);
+                },
+                onError: (errors) => {
+                    Object.entries(errors).forEach(([field, message]) =>
+                        setError(field as keyof UpdateServiceForm, {
+                            message,
+                        }),
+                    );
+                },
+                onFinish: () => {
+                    setPending(false);
+                },
+            });
     }
 
     useEffect(() => {
