@@ -12,6 +12,7 @@ class NewsSection extends Model
         'slug',
         'description',
         'date',
+        'is_public',
         'image_url',
     ];
 

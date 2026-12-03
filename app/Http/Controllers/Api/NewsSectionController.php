@@ -11,6 +11,7 @@ class NewsSectionController extends Controller
     public function index()
     {
         $news = NewsSection::query()
+            ->where('is_public', true)
             ->orderByDesc('date')
             ->cursorPaginate(6);
 
@@ -19,7 +20,7 @@ class NewsSectionController extends Controller
 
     public function show(string $slug)
     {
-        $news = NewsSection::where('slug', $slug)->first();
+        $news = NewsSection::where('is_public', true)->where('slug', $slug)->first();
 
         if (! $news) {
             return response()->json([

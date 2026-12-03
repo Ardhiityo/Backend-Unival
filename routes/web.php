@@ -17,6 +17,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/news/create', [NewsSectionController::class, 'create']);
     Route::post('/news', [NewsSectionController::class, 'store']);
     Route::get('/news/{newsId}', [NewsSectionController::class, 'edit']);
+    Route::patch('/news/{newsId}/update-status', [NewsSectionController::class, 'update_status']);
     Route::put('/news/{newsId}', [NewsSectionController::class, 'update']);
     Route::delete('/news/{newsId}', [NewsSectionController::class, 'destroy']);
 

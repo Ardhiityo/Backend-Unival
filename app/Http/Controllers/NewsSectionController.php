@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreNewsSection;
 use App\Http\Requests\UpdateNewsSection;
+use App\Http\Requests\UpdateStatusNewsSection;
 use App\Models\NewsSection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +18,7 @@ class NewsSectionController extends Controller
         $page = $request->query('page', 1);
         $limit = $request->query('limit', 10);
 
-        $news = NewsSection::select('id', 'title', 'date')
+        $news = NewsSection::select('id', 'title', 'date', 'is_public')
             ->latest()
             ->paginate($limit, page: $page);
 
@@ -88,6 +89,21 @@ class NewsSectionController extends Controller
         } else {
             $validated['image_url'] = $news->image_url;
         }
+
+        $news->update($validated);
+
+        return back();
+    }
+
+    public function update_status(UpdateStatusNewsSection $request, int $newsId)
+    {
+        $news = NewsSection::find($newsId);
+
+        if (! $news) {
+            throw ValidationException::withMessages(['general' => 'News not found']);
+        }
+
+        $validated = $request->validated();
 
         $news->update($validated);
 

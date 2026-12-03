@@ -16,6 +16,7 @@ export type News = {
     title: string;
     description: string;
     date: string;
+    is_public: boolean;
     image_url: string;
 };
 
@@ -54,6 +55,14 @@ export type NewsManagementState =
     }
     | {
         action: 'delete';
+        news: News;
+    }
+    | {
+        action: 'draft';
+        news: News;
+    }
+    | {
+        action: 'publish';
         news: News;
     }
     | null;

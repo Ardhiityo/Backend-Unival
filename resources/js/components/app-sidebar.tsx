@@ -104,8 +104,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     auth: { user },
   } = usePage().props;
 
-  console.log(user.role === Role.admin ? 'admin' : 'user');
-
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>

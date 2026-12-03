@@ -1,14 +1,17 @@
-import { Link, router } from "@inertiajs/react";
-import { format } from "date-fns";
-import { useMemo, useState } from "react";
-import ActionLabel from "@/components/common/action-label";
-import DataTable from "@/components/common/data-table";
-import DropwdownAction from "@/components/common/dropdown-action";
-import { Button } from "@/components/ui/button";
-import { HEADER_TABLE_NEWS } from "@/constants/news-constant";
-import { useDataTable } from "@/hooks/use-data-table";
-import type { News, NewsManagementState } from "@/types/general";
-import DialogDeleteNews from "./dialog-delete-news";
+import { Link, router } from '@inertiajs/react';
+import { format } from 'date-fns';
+import { BadgeCheckIcon, BookmarkIcon } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import ActionLabel from '@/components/common/action-label';
+import DataTable from '@/components/common/data-table';
+import DropwdownAction from '@/components/common/dropdown-action';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { HEADER_TABLE_NEWS } from '@/constants/news-constant';
+import { useDataTable } from '@/hooks/use-data-table';
+import type { News, NewsManagementState } from '@/types/general';
+import DialogDeleteNews from './dialog-delete-news';
+import DialogUpdateStatusNews from './dialog-update-status-news';
 
 type Props = {
     current_page: number;
@@ -18,19 +21,16 @@ type Props = {
 };
 
 export default function NewsManagement({ props }: { props: Props }) {
-    const [selectedAction, setSelectedAction] = useState<NewsManagementState>(null)
+    const [selectedAction, setSelectedAction] = useState<NewsManagementState>(null);
 
     const news = props.data;
     const total = props.total;
 
-    const {
-        currentPage,
-        currentLimit,
-        handleSetLimit,
-        setCurrentPage
-    } = useDataTable();
+    const { currentPage, currentLimit, handleSetLimit, setCurrentPage } =
+        useDataTable();
 
-    const totalPage = useMemo(() => Math.ceil(total / currentLimit),
+    const totalPage = useMemo(
+        () => Math.ceil(total / currentLimit),
         [total, currentLimit],
     );
 
@@ -38,27 +38,64 @@ export default function NewsManagement({ props }: { props: Props }) {
         return news.map((item, index) => {
             return [
                 currentLimit * (currentPage - 1) + index + 1,
-                <span className="text-wrap" >{item.title}</span>,
-                format(item.date, "yyyy-MM-d"),
+                <span className="text-wrap">{item.title}</span>,
+                format(item.date, 'yyyy-MM-d'),
+                item.is_public ? (
+                    <Badge variant="secondary">
+                        <BadgeCheckIcon data-icon="inline-start" />
+                        Published
+                    </Badge>
+                ) : (
+                    <Badge variant="outline">
+                        Draft
+                        <BookmarkIcon data-icon="inline-end" />
+                    </Badge>
+                ),
                 <DropwdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,
-                            variant: "default",
-                            type: "button",
-                            action: () => router.visit(`/news/${item.id}`)
+                            variant: 'default',
+                            type: 'button',
+                            action: () => router.visit(`/news/${item.id}`),
                         },
+                        item.is_public
+                            ? {
+                                label: <ActionLabel type="draft" />,
+                                variant: 'default',
+                                type: 'button',
+                                action: () =>
+                                    setSelectedAction({
+                                        action: 'draft',
+                                        news: item,
+                                    }),
+                            }
+                            : {
+                                label: <ActionLabel type="publish" />,
+                                variant: 'default',
+                                type: 'button',
+                                action: () =>
+                                    setSelectedAction({
+                                        action: 'publish',
+                                        news: item,
+                                    }),
+                            },
                         {
                             label: <ActionLabel type="delete" />,
-                            variant: "destructive",
-                            type: "button",
-                            action: () => setSelectedAction({ "action": "delete", news: item })
-                        }
-                    ]}
-                />
-            ]
-        })
-    }, [news, currentLimit, currentPage])
+                            variant: 'destructive',
+                            type: 'button',
+                            action: () =>
+                                setSelectedAction({
+                                    action: 'delete',
+                                    news: item,
+                                }),
+                        },
+                    ]
+                    }
+                />,
+            ];
+        });
+    }, [news, currentLimit, currentPage]);
 
     const onLimitChange = (limit: number) => {
         handleSetLimit(limit);
@@ -90,8 +127,7 @@ export default function NewsManagement({ props }: { props: Props }) {
 
     return (
         <>
-            <Button
-                className="w-fit self-end">
+            <Button className="w-fit self-end">
                 <Link href="/news/create">Add News</Link>
             </Button>
             <DataTable
@@ -102,13 +138,22 @@ export default function NewsManagement({ props }: { props: Props }) {
                 setCurrentPage={onPageChange}
                 setCurrentLimit={onLimitChange}
             />
-            {selectedAction?.action === "delete" && selectedAction.news && (
+            {selectedAction?.action === 'delete' && selectedAction.news && (
                 <DialogDeleteNews
                     open={true}
                     news={selectedAction.news}
                     setOpen={(value) => setSelectedAction(value)}
                 />
             )}
+            {
+                (selectedAction?.action === 'draft' || selectedAction?.action === 'publish') && selectedAction.news && (
+                    <DialogUpdateStatusNews
+                        open={true}
+                        news={selectedAction.news}
+                        setOpen={(value) => setSelectedAction(value)}
+                    />
+                )
+            }
         </>
     );
 }
