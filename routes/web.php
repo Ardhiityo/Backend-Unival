@@ -7,6 +7,7 @@ use App\Http\Controllers\NewsSectionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceSectionController;
 use App\Http\Controllers\StatisticSectionController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -38,6 +39,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/hero-sections', [HeroSectionController::class, 'store']);
     Route::patch('/hero-sections/{serviceId}', [HeroSectionController::class, 'update']);
     Route::delete('/hero-sections/{serviceId}', [HeroSectionController::class, 'destroy']);
+
+    Route::get('/users', [UserController::class, 'index']);
+    Route::post('/users', [UserController::class, 'store']);
+    Route::patch('/users/{userId}', [UserController::class, 'update']);
+    Route::delete('/users/{userId}', [UserController::class, 'destroy']);
 
     Route::put('/profiles/{userId}', [ProfileController::class, 'update']);
 });

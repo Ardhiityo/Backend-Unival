@@ -1,6 +1,6 @@
 "use client"
 
-import { LayoutListIcon, LayoutDashboardIcon, BookOpenTextIcon, ListCollapseIcon, ChartNoAxesCombinedIcon, ChartLineIcon } from "lucide-react"
+import { LayoutListIcon, LayoutDashboardIcon, BookOpenTextIcon, ListCollapseIcon, ChartNoAxesCombinedIcon, ChartLineIcon, UserCircle2Icon } from "lucide-react"
 import * as React from "react"
 import { NavMain } from "@/components/nav-main"
 import { NavUser } from "@/components/nav-user"
@@ -66,6 +66,13 @@ const data = {
       url: "/statistics",
       icon: (
         <ChartNoAxesCombinedIcon />
+      ),
+    },
+    {
+      title: "User",
+      url: "/users",
+      icon: (
+        <UserCircle2Icon />
       ),
     },
   ],
