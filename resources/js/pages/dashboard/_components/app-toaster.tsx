@@ -4,7 +4,6 @@ import { useTheme } from "@/components/theme-provider";
 
 export default function AppToaster() {
     const { theme } = useTheme();
-    console.log(theme);
 
     return (
         <Toaster

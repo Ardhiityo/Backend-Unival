@@ -1,9 +1,18 @@
-"use client"
+'use client';
 
-import { LayoutListIcon, LayoutDashboardIcon, BookOpenTextIcon, ListCollapseIcon, ChartNoAxesCombinedIcon, ChartLineIcon, UserCircle2Icon } from "lucide-react"
-import * as React from "react"
-import { NavMain } from "@/components/nav-main"
-import { NavUser } from "@/components/nav-user"
+import { usePage } from '@inertiajs/react';
+import {
+  LayoutListIcon,
+  LayoutDashboardIcon,
+  BookOpenTextIcon,
+  ListCollapseIcon,
+  ChartNoAxesCombinedIcon,
+  ChartLineIcon,
+  UserCircle2Icon,
+} from 'lucide-react';
+import * as React from 'react';
+import { NavMain } from '@/components/nav-main';
+import { NavUser } from '@/components/nav-user';
 import {
   Sidebar,
   SidebarContent,
@@ -12,73 +21,91 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@/components/ui/sidebar"
+} from '@/components/ui/sidebar';
+import { Role } from '@/types/general';
 
-const data = {
+const dataForAdmin = {
   navMain: [
     {
-      title: "Dashboard",
-      url: "/",
-      icon: (
-        <LayoutDashboardIcon />
-      ),
+      title: 'Dashboard',
+      url: '/',
+      icon: <LayoutDashboardIcon />,
     },
     {
-      title: "News",
-      url: "/news",
-      icon: (
-        <LayoutListIcon />
-      ),
+      title: 'News',
+      url: '/news',
+      icon: <LayoutListIcon />,
       items: [
         {
-          title: "All News",
-          url: "/news",
+          title: 'All News',
+          url: '/news',
         },
         {
-          title: "Create News",
-          url: "/news/create",
+          title: 'Create News',
+          url: '/news/create',
         },
-      ]
+      ],
     },
     {
-      title: "Faculties",
-      url: "/faculties",
-      icon: (
-        <BookOpenTextIcon />
-      ),
+      title: 'Faculties',
+      url: '/faculties',
+      icon: <BookOpenTextIcon />,
     },
     {
-      title: "Services",
-      url: "/services",
-      icon: (
-        <ListCollapseIcon />
-      ),
+      title: 'Services',
+      url: '/services',
+      icon: <ListCollapseIcon />,
     },
     {
-      title: "Hero Sections",
-      url: "/hero-sections",
-      icon: (
-        <ChartLineIcon />
-      ),
+      title: 'Hero Sections',
+      url: '/hero-sections',
+      icon: <ChartLineIcon />,
     },
     {
-      title: "Statistic Sections",
-      url: "/statistics",
-      icon: (
-        <ChartNoAxesCombinedIcon />
-      ),
+      title: 'Statistic Sections',
+      url: '/statistics',
+      icon: <ChartNoAxesCombinedIcon />,
     },
     {
-      title: "User",
-      url: "/users",
-      icon: (
-        <UserCircle2Icon />
-      ),
+      title: 'User',
+      url: '/users',
+      icon: <UserCircle2Icon />,
     },
   ],
-}
+};
+
+const dataForUser = {
+  navMain: [
+    {
+      title: 'Dashboard',
+      url: '/',
+      icon: <LayoutDashboardIcon />,
+    },
+    {
+      title: 'News',
+      url: '/news',
+      icon: <LayoutListIcon />,
+      items: [
+        {
+          title: 'All News',
+          url: '/news',
+        },
+        {
+          title: 'Create News',
+          url: '/news/create',
+        },
+      ],
+    },
+  ],
+};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const {
+    auth: { user },
+  } = usePage().props;
+
+  console.log(user.role === Role.admin ? 'admin' : 'user');
+
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
@@ -89,19 +116,29 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <img src="/unival.webp" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">Unival</span>
-                <span className="truncate text-xs">Universitas Al-Khairiyah</span>
+                <span className="truncate font-medium">
+                  Unival
+                </span>
+                <span className="truncate text-xs">
+                  Universitas Al-Khairiyah
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain
+          items={
+            user.role === Role.admin
+              ? dataForAdmin.navMain
+              : dataForUser.navMain
+          }
+        />
       </SidebarContent>
       <SidebarFooter>
         <NavUser />
       </SidebarFooter>
     </Sidebar>
-  )
+  );
 }
