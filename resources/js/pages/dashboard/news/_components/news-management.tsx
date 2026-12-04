@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { format } from 'date-fns';
 import { BadgeCheckIcon, BookmarkIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { HEADER_TABLE_NEWS } from '@/constants/news-constant';
 import { useDataTable } from '@/hooks/use-data-table';
+import { Role } from '@/types/general';
 import type { News, NewsManagementState } from '@/types/general';
 import DialogDeleteNews from './dialog-delete-news';
 import DialogUpdateStatusNews from './dialog-update-status-news';
@@ -21,7 +22,12 @@ type Props = {
 };
 
 export default function NewsManagement({ props }: { props: Props }) {
-    const [selectedAction, setSelectedAction] = useState<NewsManagementState>(null);
+    const {
+        auth: { user },
+    } = usePage().props;
+
+    const [selectedAction, setSelectedAction] =
+        useState<NewsManagementState>(null);
 
     const news = props.data;
     const total = props.total;
@@ -46,56 +52,70 @@ export default function NewsManagement({ props }: { props: Props }) {
                         Published
                     </Badge>
                 ) : (
-                    <Badge variant="outline">
-                        Draft
+                    <Badge variant="secondary">
                         <BookmarkIcon data-icon="inline-end" />
+                        Draft
                     </Badge>
                 ),
                 <DropwdownAction
-                    menus={[
-                        {
-                            label: <ActionLabel type="edit" />,
-                            variant: 'default',
-                            type: 'button',
-                            action: () => router.visit(`/news/${item.id}`),
-                        },
-                        item.is_public
-                            ? {
-                                label: <ActionLabel type="draft" />,
-                                variant: 'default',
-                                type: 'button',
-                                action: () =>
-                                    setSelectedAction({
-                                        action: 'draft',
-                                        news: item,
-                                    }),
-                            }
-                            : {
-                                label: <ActionLabel type="publish" />,
-                                variant: 'default',
-                                type: 'button',
-                                action: () =>
-                                    setSelectedAction({
-                                        action: 'publish',
-                                        news: item,
-                                    }),
-                            },
-                        {
-                            label: <ActionLabel type="delete" />,
-                            variant: 'destructive',
-                            type: 'button',
-                            action: () =>
-                                setSelectedAction({
-                                    action: 'delete',
-                                    news: item,
-                                }),
-                        },
-                    ]
+                    menus={
+                        user.role === Role.admin
+                            ? [
+                                {
+                                    label: <ActionLabel type="edit" />,
+                                    variant: 'default',
+                                    type: 'button',
+                                    action: () =>
+                                        router.visit(`/news/${item.id}`),
+                                },
+                                item.is_public
+                                    ? {
+                                        label: <ActionLabel type="draft" />,
+                                        variant: 'default',
+                                        type: 'button',
+                                        action: () =>
+                                            setSelectedAction({
+                                                action: 'draft',
+                                                news: item,
+                                            }),
+                                    }
+                                    : {
+                                        label: (
+                                            <ActionLabel type="publish" />
+                                        ),
+                                        variant: 'default',
+                                        type: 'button',
+                                        action: () =>
+                                            setSelectedAction({
+                                                action: 'publish',
+                                                news: item,
+                                            }),
+                                    },
+                                {
+                                    label: <ActionLabel type="delete" />,
+                                    variant: 'destructive',
+                                    type: 'button',
+                                    action: () =>
+                                        setSelectedAction({
+                                            action: 'delete',
+                                            news: item,
+                                        }),
+                                },
+                            ]
+                            : [
+                                {
+                                    label: <ActionLabel type="edit" />,
+                                    variant: 'default',
+                                    type: 'button',
+                                    action: () =>
+                                        router.visit(`/news/${item.id}`),
+                                },
+                            ]
                     }
                 />,
             ];
         });
-    }, [news, currentLimit, currentPage]);
+    }, [news, currentLimit, currentPage, user.role]);
 
     const onLimitChange = (limit: number) => {
         handleSetLimit(limit);
@@ -145,15 +165,15 @@ export default function NewsManagement({ props }: { props: Props }) {
                     setOpen={(value) => setSelectedAction(value)}
                 />
             )}
-            {
-                (selectedAction?.action === 'draft' || selectedAction?.action === 'publish') && selectedAction.news && (
+            {(selectedAction?.action === 'draft' ||
+                selectedAction?.action === 'publish') &&
+                selectedAction.news && (
                     <DialogUpdateStatusNews
                         open={true}
                         news={selectedAction.news}
                         setOpen={(value) => setSelectedAction(value)}
                     />
-                )
-            }
+                )}
         </>
     );
 }

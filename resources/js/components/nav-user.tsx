@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { router, usePage } from "@inertiajs/react"
-import { ChevronsUpDownIcon, BadgeCheckIcon, LogOutIcon, Loader2Icon } from "lucide-react"
+import { ChevronsUpDownIcon, LogOutIcon, Loader2Icon, UserRoundPenIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -110,7 +110,7 @@ export function NavUser() {
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem onClick={() => setOpen(true)}>
-                  <BadgeCheckIcon
+                  <UserRoundPenIcon
                   />
                   Account
                 </DropdownMenuItem>

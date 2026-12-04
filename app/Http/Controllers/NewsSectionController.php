@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateNewsSection;
 use App\Http\Requests\UpdateStatusNewsSection;
 use App\Models\NewsSection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -44,6 +45,10 @@ class NewsSectionController extends Controller
 
         if ($request->hasFile('image')) {
             $validated['image_url'] = $validated['image']->store('news', 'public');
+        }
+
+        if (Auth::user()->role == 'user') {
+            $validated['is_public'] = false;
         }
 
         NewsSection::create($validated);

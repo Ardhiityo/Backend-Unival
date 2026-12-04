@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateUserRequest extends FormRequest
 {
@@ -24,7 +25,7 @@ class UpdateUserRequest extends FormRequest
     {
         return [
             'name' => ['required', 'min:1'],
-            'email' => ['required', 'email:dns', 'unique:users,email,'.auth()->user()->id],
+            'email' => ['required', 'email:dns', Rule::unique('users', 'email')->ignore($this->route('userId'))],
             'role' => ['required', 'in:admin,user'],
             'password' => ['nullable', 'min:8'],
         ];

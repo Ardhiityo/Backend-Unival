@@ -24,7 +24,7 @@ type Props = {
 export default function DialogUpdateStatusNews({ open, setOpen, news }: Props) {
     const [pending, setPending] = useState(false);
 
-    function handleDraft() {
+    function handleChangeStatus() {
         setPending(true);
         router.patch(
             `/news/${news.id}/update-status`,
@@ -66,7 +66,7 @@ export default function DialogUpdateStatusNews({ open, setOpen, news }: Props) {
                     <AlertDialogAction
                         variant="destructive"
                         disabled={pending}
-                        onClick={handleDraft}
+                        onClick={handleChangeStatus}
                     >
                         {pending ? (
                             <Loader2Icon className="animate-spin" />

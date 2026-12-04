@@ -1,15 +1,34 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { format } from 'date-fns';
-import { ChevronDownIcon, Loader2Icon, X } from 'lucide-react';
+import {
+    BadgeCheckIcon,
+    BookMarkedIcon,
+    BookmarkIcon,
+    ChevronDownIcon,
+    Loader2Icon,
+    X,
+} from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogMedia,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
@@ -34,12 +53,16 @@ import {
 } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import DashboardLayout from '@/pages/layouts/dashboard-layout';
-import type { News } from '@/types/general';
+import { Role, type News } from '@/types/general';
 import { updateNewsSchema } from '@/validations/news-validation';
 import type { UpdateNewsForm } from '@/validations/news-validation';
 import { RichEditor } from '../_components/rich-editor';
 
 export default function Page({ news }: { news: News }) {
+    const {
+        auth: { user },
+    } = usePage().props;
+
     const { handleSubmit, control, setValue, reset, setError } = useForm({
         resolver: zodResolver(updateNewsSchema),
     });
@@ -78,6 +101,7 @@ export default function Page({ news }: { news: News }) {
     });
 
     const [pending, setPending] = useState(false);
+    const [open, setOpen] = useState(false);
 
     const onSubmit = (data: UpdateNewsForm) => {
         setPending(true);
@@ -108,10 +132,87 @@ export default function Page({ news }: { news: News }) {
         );
     };
 
+    function handleChangeStatus() {
+        setPending(true);
+        router.patch(
+            `/news/${news.id}/update-status`,
+            {
+                is_public: news.is_public ? false : true,
+            },
+            {
+                onSuccess: () => toast.success('Success to updated the news'),
+                onError: (message) => {
+                    if (message.general) {
+                        toast.error(message.general);
+                    }
+                },
+                onFinish: () => {
+                    setOpen(false);
+                    setPending(false);
+                },
+            },
+        );
+    }
+
     return (
         <>
             <Head title="Edit News" />
-            <h1 className="text-2xl font-semibold">Update News</h1>
+            <div className="flex items-center justify-between">
+                <h1 className="text-2xl font-semibold">Update News</h1>
+                {user.role === Role.admin && (
+                    <AlertDialog
+                        open={open}
+                        onOpenChange={(value) => setOpen(value)}
+                    >
+                        <AlertDialogTrigger
+                            render={
+                                <Button variant="default">
+                                    {news.is_public ? (
+                                        <>
+                                            <BookmarkIcon /> Draft
+                                        </>
+                                    ) : (
+                                        <>
+                                            <BadgeCheckIcon /> Publish
+                                        </>
+                                    )}
+                                </Button>
+                            }
+                        />
+                        <AlertDialogContent size="sm">
+                            <AlertDialogHeader>
+                                <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
+                                    <BookMarkedIcon />
+                                </AlertDialogMedia>
+                                <AlertDialogTitle>
+                                    Update news?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    This will change the status to{' '}
+                                    {news.is_public ? 'draft' : 'published'}{' '}
+                                    {news.title}.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                    variant="destructive"
+                                    disabled={pending}
+                                    onClick={handleChangeStatus}
+                                >
+                                    {pending ? (
+                                        <Loader2Icon className="animate-spin" />
+                                    ) : news.is_public ? (
+                                        'Draft'
+                                    ) : (
+                                        'Published'
+                                    )}
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                )}
+            </div>
             <Card>
                 <CardHeader>
                     <CardTitle>Form Update News</CardTitle>
