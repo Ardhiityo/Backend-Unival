@@ -7,6 +7,8 @@ import DataTable from '@/components/common/data-table';
 import DropwdownAction from '@/components/common/dropdown-action';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Field } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import { HEADER_TABLE_NEWS } from '@/constants/news-constant';
 import { useDataTable } from '@/hooks/use-data-table';
 import { Role } from '@/types/general';
@@ -32,8 +34,13 @@ export default function NewsManagement({ props }: { props: Props }) {
     const news = props.data;
     const total = props.total;
 
-    const { currentPage, currentLimit, handleSetLimit, setCurrentPage } =
-        useDataTable();
+    const {
+        currentPage,
+        currentLimit,
+        handleSetLimit,
+        setCurrentPage,
+        handleSearchInput,
+    } = useDataTable();
 
     const totalPage = useMemo(
         () => Math.ceil(total / currentLimit),
@@ -145,11 +152,37 @@ export default function NewsManagement({ props }: { props: Props }) {
         );
     };
 
+    const onSearchInputChange = (input: string) => {
+        handleSearchInput(input);
+        router.get(
+            '/news',
+            {
+                search: input,
+                page: 1,
+                limit: currentLimit,
+            },
+            {
+                preserveState: true,
+            },
+        );
+    };
+
     return (
         <>
-            <Button className="w-fit self-end">
-                <Link href="/news/create">Add News</Link>
-            </Button>
+            <div className="flex flex-col gap-5">
+                <Button className="w-fit self-end">
+                    <Link href="/news/create">Add News</Link>
+                </Button>
+                <div>
+                    <Field orientation="horizontal">
+                        <Input
+                            type="search"
+                            placeholder="Search Title..."
+                            onChange={(e) => onSearchInputChange(e.target.value)}
+                        />
+                    </Field>
+                </div>
+            </div>
             <DataTable
                 headers={HEADER_TABLE_NEWS}
                 data={data}

@@ -6,6 +6,7 @@ use App\Http\Requests\StoreNewsSection;
 use App\Http\Requests\UpdateNewsSection;
 use App\Http\Requests\UpdateStatusNewsSection;
 use App\Models\NewsSection;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -18,9 +19,13 @@ class NewsSectionController extends Controller
     {
         $page = $request->query('page', 1);
         $limit = $request->query('limit', 10);
+        $search = $request->query('search', null);
 
         $news = NewsSection::select('id', 'title', 'date', 'is_public')
-            ->latest()
+            ->orderBy('date', 'desc')
+            ->when($search,
+                fn (Builder $query) => $query->where('title', 'like', "%{$search}%")
+            )
             ->paginate($limit, page: $page);
 
         return inertia('dashboard/news/page', compact('news'));
