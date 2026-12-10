@@ -11,6 +11,10 @@ class HeroSection extends Model
         'accreditation',
         'total_industry_partner',
         'total_number_of_graduate',
+        'image_url',
+        'title',
+        'label',
+        'description',
     ];
 
     protected function totalIndustryPartner(): Attribute

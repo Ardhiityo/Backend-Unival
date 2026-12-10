@@ -47,6 +47,10 @@ export type HeroSection = {
     accreditation: string;
     total_industry_partner: number;
     total_number_of_graduate: number;
+    image_url: string | null;
+    title: string;
+    label: string;
+    description: string;
 };
 
 export type NewsManagementState =

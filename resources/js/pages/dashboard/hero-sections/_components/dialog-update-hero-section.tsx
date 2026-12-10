@@ -21,6 +21,7 @@ import {
     FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import type { HeroSection } from '@/types/general';
 import { updateHeroSectionSchema } from '@/validations/hero-section-validation';
 import type { UpdateHeroSectionForm } from '@/validations/hero-section-validation';
@@ -71,6 +72,10 @@ export default function DialogUpdateHeroSection(props: Props) {
     useEffect(() => {
         if (heroSection) {
             setValue('accreditation', heroSection.accreditation);
+            setValue('title', heroSection.title);
+            setValue('label', heroSection.label);
+            setValue('description', heroSection.description);
+            setValue('accreditation', heroSection.accreditation);
             setValue(
                 'total_industry_partner',
                 String(heroSection.total_industry_partner),
@@ -99,12 +104,80 @@ export default function DialogUpdateHeroSection(props: Props) {
                     <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
                         <FieldGroup>
                             <Controller
-                                name="accreditation"
+                                name="label"
+                                control={control}
+                                render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                        <FieldLabel htmlFor="label">
+                                            Label
+                                        </FieldLabel>
+                                        <Input
+                                            id="label"
+                                            {...field}
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder="Your label of hero section here."
+                                        />
+                                        {fieldState.invalid && (
+                                            <FieldError
+                                                errors={[fieldState.error]}
+                                            />
+                                        )}
+                                    </Field>
+                                )}
+                            />
+                            <Controller
+                                name="title"
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
                                         <FieldLabel htmlFor="title">
                                             Title
+                                        </FieldLabel>
+                                        <Input
+                                            id="title"
+                                            {...field}
+                                            aria-invalid={fieldState.invalid}
+                                            placeholder="Your title of hero section here."
+                                        />
+                                        {fieldState.invalid && (
+                                            <FieldError
+                                                errors={[fieldState.error]}
+                                            />
+                                        )}
+                                    </Field>
+                                )}
+                            />
+                            <Controller
+                                name="description"
+                                control={control}
+                                render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                        <FieldLabel htmlFor="description">
+                                            Description
+                                        </FieldLabel>
+                                        <Textarea
+                                            placeholder="Your description of hero section here."
+                                            id="description"
+                                            aria-invalid={fieldState.invalid}
+                                            autoComplete="off"
+                                            {...field}
+                                            className="resize-none"
+                                        />
+                                        {fieldState.invalid && (
+                                            <FieldError
+                                                errors={[fieldState.error]}
+                                            />
+                                        )}
+                                    </Field>
+                                )}
+                            />
+                            <Controller
+                                name="accreditation"
+                                control={control}
+                                render={({ field, fieldState }) => (
+                                    <Field data-invalid={fieldState.invalid}>
+                                        <FieldLabel htmlFor="title">
+                                            Accreditation
                                         </FieldLabel>
                                         <Input
                                             id="title"

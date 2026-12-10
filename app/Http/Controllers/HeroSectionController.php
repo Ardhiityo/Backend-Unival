@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreHeroSection;
+use App\Http\Requests\UpdateHeroImage;
 use App\Http\Requests\UpdateHeroSection;
 use App\Models\HeroSection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class HeroSectionController extends Controller
@@ -15,9 +17,7 @@ class HeroSectionController extends Controller
         $page = $request->query('page', 1);
         $limit = $request->query('limit', 10);
 
-        $hero_sections = HeroSection::select('id', 'accreditation', 'total_industry_partner', 'total_number_of_graduate')
-            ->latest()
-            ->paginate($limit, page: $page);
+        $hero_sections = HeroSection::latest()->paginate($limit, page: $page);
 
         return inertia('dashboard/hero-sections/page', compact('hero_sections'));
     }
@@ -27,6 +27,39 @@ class HeroSectionController extends Controller
         $validated = $request->validated();
 
         HeroSection::create($validated);
+
+        return back();
+    }
+
+    public function edit()
+    {
+        $hero_section = HeroSection::orderBy('id', 'desc')->first();
+
+        return inertia('dashboard/hero-sections/edit/page', compact('hero_section'));
+    }
+
+    public function update_hero_image(UpdateHeroImage $request, int $heroSectionId)
+    {
+        $hero_section = HeroSection::find($heroSectionId);
+
+        if (! $hero_section) {
+            throw ValidationException::withMessages(['general' => 'Hero section not found']);
+        }
+
+        $validated = $request->validated();
+
+        if ($request->hasFile('image')) {
+            if ($hero_section->image_url) {
+                if (Storage::disk('public')->exists($hero_section->image_url)) {
+                    Storage::disk('public')->delete($hero_section->image_url);
+                }
+            }
+            $validated['image_url'] = $validated['image']->store('hero-sections', 'public');
+        } else {
+            $validated['image_url'] = $hero_section->image_url;
+        }
+
+        $hero_section->update($validated);
 
         return back();
     }
@@ -52,6 +85,12 @@ class HeroSectionController extends Controller
 
         if (! $hero_section) {
             throw ValidationException::withMessages(['general' => 'Hero section not found']);
+        }
+
+        if ($hero_section->image_url) {
+            if (Storage::disk('public')->exists($hero_section->image_url)) {
+                Storage::disk('public')->delete($hero_section->image_url);
+            }
         }
 
         $hero_section->delete();
