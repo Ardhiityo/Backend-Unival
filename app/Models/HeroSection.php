@@ -15,6 +15,10 @@ class HeroSection extends Model
         'title',
         'label',
         'description',
+        'title_label_top_image',
+        'description_label_top_image',
+        'title_label_bottom_image',
+        'description_label_bottom_image',
     ];
 
     protected function totalIndustryPartner(): Attribute

@@ -9,6 +9,15 @@ export const HEADER_TABLE_HERO_SECTION = [
     '',
 ];
 
+export const HEADER_TABLE_HERO_SECTION_LABEL = [
+    'No',
+    'Title label top image',
+    'Description label top image',
+    'Title label bottom image',
+    'Description label bottom_image',
+    '',
+];
+
 export const INITIAL_CREATE_HERO_SECTION = {
     accreditation: '',
     total_industry_partner: '',

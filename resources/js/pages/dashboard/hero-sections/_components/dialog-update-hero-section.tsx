@@ -95,7 +95,7 @@ export default function DialogUpdateHeroSection(props: Props) {
             >
                 <DialogContent className="sm:max-w-sm">
                     <DialogHeader>
-                        <DialogTitle>Update Hero section</DialogTitle>
+                        <DialogTitle>Update Hero Section</DialogTitle>
                         <DialogDescription>
                             Make change hero section here. Click save when
                             you&apos;re done.

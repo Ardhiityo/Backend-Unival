@@ -23,6 +23,7 @@ export const createHeroSectionSchema = z.object({
 
 export type CreateHeroSectionForm = z.infer<typeof createHeroSectionSchema>;
 
+
 export const updateHeroSectionSchema = z.object({
     accreditation: z.string().min(1, 'The accreditation field is required'),
     label: z.string().min(1, 'The label field is required'),
@@ -45,6 +46,27 @@ export const updateHeroSectionSchema = z.object({
 });
 
 export type UpdateHeroSectionForm = z.infer<typeof updateHeroSectionSchema>;
+
+
+export const updateHeroSectionLabelSchema = z.object({
+    title_label_top_image: z
+        .string()
+        .min(1, 'The title label top image field is required'),
+    description_label_top_image: z
+        .string()
+        .min(1, 'The description label top image field is required'),
+    title_label_bottom_image: z
+        .string()
+        .min(1, 'The title label bottom image field is required'),
+    description_label_bottom_image: z
+        .string()
+        .min(1, 'The description label bottom image field is required'),
+});
+
+export type UpdateHeroSectionLabelForm = z.infer<
+    typeof updateHeroSectionLabelSchema
+>;
+
 
 export const updateHeroImageSchema = z.object({
     image: z.file().mime(['image/jpeg', 'image/png', 'image/webp']).nullable(),

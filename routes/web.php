@@ -37,9 +37,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/statistics/{serviceId}', [StatisticSectionController::class, 'destroy']);
 
     Route::get('/hero-sections', [HeroSectionController::class, 'index']);
-    Route::get('/hero-sections/edit', [HeroSectionController::class, 'edit']);
+    Route::get('/hero-sections/edit-image', [HeroSectionController::class, 'edit_image']);
+    Route::get('/hero-sections/edit-label', [HeroSectionController::class, 'edit_label']);
     Route::patch('/hero-sections/{serviceId}/edit', [HeroSectionController::class, 'update_hero_image']);
     Route::post('/hero-sections', [HeroSectionController::class, 'store']);
+    Route::patch('/hero-sections/{serviceId}/label', [HeroSectionController::class, 'update_label']);
     Route::patch('/hero-sections/{serviceId}', [HeroSectionController::class, 'update']);
     Route::delete('/hero-sections/{serviceId}', [HeroSectionController::class, 'destroy']);
 

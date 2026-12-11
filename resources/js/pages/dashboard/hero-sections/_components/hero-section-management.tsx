@@ -111,9 +111,14 @@ export default function HeroSectionManagement({ props }: { props: Props }) {
                     </Button>
                 )}
                 {total > 0 && (
-                    <Button className="w-fit self-end">
-                        <Link href="/hero-sections/edit">Update Hero Image</Link>
-                    </Button>
+                    <>
+                        <Button className="w-fit self-end">
+                            <Link href="/hero-sections/edit-image">Update Hero Image</Link>
+                        </Button>
+                        <Button className="w-fit self-end">
+                            <Link href="/hero-sections/edit-label">Update Hero Image Label</Link>
+                        </Button>
+                    </>
                 )}
             </section>
             <DataTable

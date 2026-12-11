@@ -51,6 +51,10 @@ export type HeroSection = {
     title: string;
     label: string;
     description: string;
+    title_label_top_image: string | null;
+    description_label_top_image: string | null;
+    title_label_bottom_image: string | null;
+    description_label_bottom_image: string | null;
 };
 
 export type NewsManagementState =

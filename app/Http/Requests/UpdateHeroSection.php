@@ -20,6 +20,10 @@ class UpdateHeroSection extends FormRequest
             'description' => ['required', 'min:1'],
             'total_industry_partner' => ['required', 'numeric', 'min:1'],
             'total_number_of_graduate' => ['required', 'numeric', 'min:1'],
+            'title_label_top_image' => ['required', 'min:1'],
+            'description_label_top_image' => ['required', 'min:1'],
+            'title_label_bottom_image' => ['required', 'min:1'],
+            'description_label_bottom_image' => ['required', 'min:1'],
         ];
     }
 }
