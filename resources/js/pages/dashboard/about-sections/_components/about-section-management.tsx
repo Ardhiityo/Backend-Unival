@@ -106,10 +106,10 @@ export default function AboutSectionManagement({ props }: { props: Props }) {
                 {total > 0 && (
                     <>
                         <Button className="w-fit self-end">
-                            <Link href="/hero-sections/edit-image">Update About Image Sections</Link>
+                            <Link href="/about-sections/edit-image">Update About Image Sections</Link>
                         </Button>
                         <Button className="w-fit self-end">
-                            <Link href="/hero-sections/edit-label">Update About Image Label</Link>
+                            <Link href="/about-sections/edit-label">Update About Image Label</Link>
                         </Button>
                     </>
                 )}

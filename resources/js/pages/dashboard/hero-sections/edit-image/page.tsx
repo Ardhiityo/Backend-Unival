@@ -56,7 +56,7 @@ export default function Page({ hero_section }: { hero_section: HeroSection }) {
     const onSubmit = (data: UpdateHeroImageForm) => {
         setPending(true);
         router.post(
-            `/hero-sections/${hero_section?.id}/edit`,
+            `/hero-sections/${hero_section?.id}/edit-image`,
             {
                 ...data,
                 _method: 'PATCH',

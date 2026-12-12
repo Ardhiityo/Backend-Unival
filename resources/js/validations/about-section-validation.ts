@@ -26,6 +26,7 @@ export const createAboutSectionSchema = z.object({
 
 export type CreateAboutSectionForm = z.infer<typeof createAboutSectionSchema>;
 
+
 export const updateAboutSectionSchema = z.object({
     title: z.string().min(1, 'The title field is required'),
     description: z.string().min(1, 'The description field is required'),
@@ -51,3 +52,19 @@ export const updateAboutSectionSchema = z.object({
 });
 
 export type UpdateAboutSectionForm = z.infer<typeof updateAboutSectionSchema>;
+
+
+export const updateAboutSectionImageSchema = z.object({
+    founder_image_url: z.file().mime(["image/jpeg", "image/png", "image/webp"]).nullable(),
+    video_profile_url: z.string().min(1, 'The video profile url field is required'),
+});
+
+export type UpdateAboutSectionImageForm = z.infer<typeof updateAboutSectionImageSchema>;
+
+
+export const updateAboutSectionLabelSchema = z.object({
+    founder_label_title: z.string().min(1, 'The founder label title field is required'),
+    founder_label_description: z.string().min(1, 'The founder label description field is required'),
+});
+
+export type UpdateAboutSectionLabelForm = z.infer<typeof updateAboutSectionLabelSchema>;

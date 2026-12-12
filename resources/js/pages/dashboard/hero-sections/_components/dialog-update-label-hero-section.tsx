@@ -44,7 +44,7 @@ export default function DialogUpdateLabelHeroSection(props: Props) {
     const onSubmit = (data: UpdateHeroSectionLabelForm) => {
         setPending(true);
         router.post(
-            `/hero-sections/${heroSection.id}/label`,
+            `/hero-sections/${heroSection.id}/edit-label`,
             {
                 ...data,
                 _method: 'PATCH',

@@ -9,12 +9,10 @@ export const HEADER_TABLE_ABOUT_SECTION = [
     '',
 ];
 
-export const HEADER_TABLE_HERO_SECTION_LABEL = [
+export const HEADER_TABLE_ABOUT_SECTION_LABEL = [
     'No',
-    'Title label top image',
-    'Description label top image',
-    'Title label bottom image',
-    'Description label bottom image',
+    'Founder label title',
+    'Founder label description',
     '',
 ];
 

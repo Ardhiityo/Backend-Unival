@@ -39,17 +39,21 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/about-sections', [AboutController::class, 'index']);
     Route::get('/about-sections/create', [AboutController::class, 'create']);
+    Route::get('/about-sections/edit-image', [AboutController::class, 'edit_image']);
+    Route::get('/about-sections/edit-label', [AboutController::class, 'edit_label']);
     Route::post('/about-sections', [AboutController::class, 'store']);
     Route::get('/about-sections/{aboutId}', [AboutController::class, 'edit']);
+    Route::patch('/about-sections/{aboutId}/edit-image', [AboutController::class, 'update_about_image']);
+    Route::patch('/about-sections/{aboutId}/edit-label', [AboutController::class, 'update_about_label']);
     Route::patch('/about-sections/{aboutId}', [AboutController::class, 'update']);
     Route::delete('/about-sections/{aboutId}', [AboutController::class, 'destroy']);
 
     Route::get('/hero-sections', [HeroSectionController::class, 'index']);
     Route::get('/hero-sections/edit-image', [HeroSectionController::class, 'edit_image']);
     Route::get('/hero-sections/edit-label', [HeroSectionController::class, 'edit_label']);
-    Route::patch('/hero-sections/{serviceId}/edit', [HeroSectionController::class, 'update_hero_image']);
     Route::post('/hero-sections', [HeroSectionController::class, 'store']);
-    Route::patch('/hero-sections/{serviceId}/label', [HeroSectionController::class, 'update_label']);
+    Route::patch('/hero-sections/{serviceId}/edit-image', [HeroSectionController::class, 'update_hero_image']);
+    Route::patch('/hero-sections/{serviceId}/edit-label', [HeroSectionController::class, 'update_label']);
     Route::patch('/hero-sections/{serviceId}', [HeroSectionController::class, 'update']);
     Route::delete('/hero-sections/{serviceId}', [HeroSectionController::class, 'destroy']);
 
