@@ -14,7 +14,7 @@ export const HEADER_TABLE_HERO_SECTION_LABEL = [
     'Title label top image',
     'Description label top image',
     'Title label bottom image',
-    'Description label bottom_image',
+    'Description label bottom image',
     '',
 ];
 

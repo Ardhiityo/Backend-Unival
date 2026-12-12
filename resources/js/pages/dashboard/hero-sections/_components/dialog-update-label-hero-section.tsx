@@ -101,7 +101,7 @@ export default function DialogUpdateLabelHeroSection(props: Props) {
                     <DialogHeader>
                         <DialogTitle>Update Hero Label Section</DialogTitle>
                         <DialogDescription>
-                            Make change hero section here. Click save when
+                            Make change hero section label here. Click save when
                             you&apos;re done.
                         </DialogDescription>
                     </DialogHeader>
