@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacultySectionController;
 use App\Http\Controllers\HeroSectionController;
@@ -35,6 +36,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/statistics', [StatisticSectionController::class, 'store']);
     Route::patch('/statistics/{serviceId}', [StatisticSectionController::class, 'update']);
     Route::delete('/statistics/{serviceId}', [StatisticSectionController::class, 'destroy']);
+
+    Route::get('/about-sections', [AboutController::class, 'index']);
+    Route::get('/about-sections/create', [AboutController::class, 'create']);
+    Route::post('/about-sections', [AboutController::class, 'store']);
+    Route::get('/about-sections/{aboutId}', [AboutController::class, 'edit']);
+    Route::patch('/about-sections/{aboutId}', [AboutController::class, 'update']);
+    Route::delete('/about-sections/{aboutId}', [AboutController::class, 'destroy']);
 
     Route::get('/hero-sections', [HeroSectionController::class, 'index']);
     Route::get('/hero-sections/edit-image', [HeroSectionController::class, 'edit_image']);

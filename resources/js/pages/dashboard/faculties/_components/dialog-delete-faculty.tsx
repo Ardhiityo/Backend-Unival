@@ -37,7 +37,7 @@ export default function DialogDeleteFaculty({ open, setOpen, faculty }: Props) {
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Delete faculty?</AlertDialogTitle>
+                    <AlertDialogTitle>Delete Faculty?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This will permanently delete {faculty.title}.
                     </AlertDialogDescription>

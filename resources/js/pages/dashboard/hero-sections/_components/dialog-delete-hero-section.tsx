@@ -37,7 +37,7 @@ export default function DialogDeleteHeroSection({ open, setOpen, heroSection }: 
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Delete statistic?</AlertDialogTitle>
+                    <AlertDialogTitle>Delete Hero Section?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This will permanently delete {heroSection.accreditation}.
                     </AlertDialogDescription>

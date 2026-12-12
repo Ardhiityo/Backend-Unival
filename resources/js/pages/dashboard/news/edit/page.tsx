@@ -53,7 +53,8 @@ import {
 } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import DashboardLayout from '@/pages/layouts/dashboard-layout';
-import { Role, type News } from '@/types/general';
+import type { News } from '@/types/general';
+import { Role } from '@/types/general';
 import { updateNewsSchema } from '@/validations/news-validation';
 import type { UpdateNewsForm } from '@/validations/news-validation';
 import { RichEditor } from '../_components/rich-editor';

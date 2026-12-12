@@ -80,7 +80,7 @@ export default function Page() {
                 <CardHeader>
                     <CardTitle>Form Create News</CardTitle>
                     <CardDescription>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Iusto numquam eligendi minima laudantium incidunt nulla ex iure voluptate
+                        Freate the news content here, submit the form to save the created news article
                     </CardDescription>
                 </CardHeader>
                 <CardContent>

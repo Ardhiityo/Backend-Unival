@@ -9,6 +9,7 @@ import {
   ChartNoAxesCombinedIcon,
   ChartLineIcon,
   UserCircle2Icon,
+  ListIcon,
 } from 'lucide-react';
 import * as React from 'react';
 import { NavMain } from '@/components/nav-main';
@@ -60,6 +61,11 @@ const dataForAdmin = {
       title: 'Hero Sections',
       url: '/hero-sections',
       icon: <ChartLineIcon />,
+    },
+    {
+      title: 'About Sections',
+      url: '/about-sections',
+      icon: <ListIcon />,
     },
     {
       title: 'Statistic Sections',

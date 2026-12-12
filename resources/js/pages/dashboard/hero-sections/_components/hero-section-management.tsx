@@ -8,7 +8,7 @@ import { HEADER_TABLE_HERO_SECTION } from '@/constants/hero-section-constant';
 import { useDataTable } from '@/hooks/use-data-table';
 import type { HeroSection, HeroSectionManagementState } from '@/types/general';
 import DialogCreateHeroSection from './dialog-create-hero-section';
-import DialogDeleteStatistic from './dialog-delete-hero-section';
+import DialogDeleteHeroSection from './dialog-delete-hero-section';
 import DialogUpdateStatistic from './dialog-update-hero-section';
 
 type Props = {
@@ -145,7 +145,7 @@ export default function HeroSectionManagement({ props }: { props: Props }) {
                 )}
             {selectedAction?.action === 'delete' &&
                 selectedAction.heroSection && (
-                    <DialogDeleteStatistic
+                    <DialogDeleteHeroSection
                         open={true}
                         setOpen={(value) => setSelectedAction(value)}
                         heroSection={selectedAction.heroSection}

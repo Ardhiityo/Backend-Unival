@@ -57,6 +57,20 @@ export type HeroSection = {
     description_label_bottom_image: string | null;
 };
 
+export type AboutSection = {
+    id: number;
+    title: string;
+    description: string;
+    founded_year: string | null;
+    years_of_service: string | null;
+    founder: string | null;
+    campus_area: string | null;
+    founder_image_url: string | null;
+    video_profile_url: string | null;
+    founder_label_title: string | null;
+    founder_label_description: string | null;
+};
+
 export type NewsManagementState =
     | {
         action: 'create';
@@ -122,5 +136,15 @@ export type HeroSectionManagementState =
     | {
         action: 'delete' | 'edit';
         heroSection: HeroSection;
+    }
+    | null;
+
+export type AboutSectionManagementState =
+    | {
+        action: 'create';
+    }
+    | {
+        action: 'delete' | 'edit';
+        aboutSection: AboutSection;
     }
     | null;

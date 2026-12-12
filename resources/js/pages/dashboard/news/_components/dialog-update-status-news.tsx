@@ -53,7 +53,7 @@ export default function DialogUpdateStatusNews({ open, setOpen, news }: Props) {
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <BookMarkedIcon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Update news?</AlertDialogTitle>
+                    <AlertDialogTitle>Update News?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This will change the status to{' '}
                         {news.is_public ? 'draft' : 'published'} {news.title}.

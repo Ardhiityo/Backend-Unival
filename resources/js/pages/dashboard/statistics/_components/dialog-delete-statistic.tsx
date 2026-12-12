@@ -37,7 +37,7 @@ export default function DialogDeleteStatistic({ open, setOpen, statistic }: Prop
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Delete statistic?</AlertDialogTitle>
+                    <AlertDialogTitle>Delete Statistic?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This will permanently delete {statistic.title}.
                     </AlertDialogDescription>

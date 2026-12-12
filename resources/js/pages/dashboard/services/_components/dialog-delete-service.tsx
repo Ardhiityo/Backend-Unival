@@ -37,7 +37,7 @@ export default function DialogDeleteService({ open, setOpen, service }: Props) {
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Delete service?</AlertDialogTitle>
+                    <AlertDialogTitle>Delete Service?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This will permanently delete {service.title}.
                     </AlertDialogDescription>

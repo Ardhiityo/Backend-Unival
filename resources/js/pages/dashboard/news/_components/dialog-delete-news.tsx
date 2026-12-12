@@ -37,7 +37,7 @@ export default function DialogDeleteNews({ open, setOpen, news }: Props) {
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Delete news?</AlertDialogTitle>
+                    <AlertDialogTitle>Delete News?</AlertDialogTitle>
                     <AlertDialogDescription>
                         This will permanently delete {news.title}.
                     </AlertDialogDescription>
