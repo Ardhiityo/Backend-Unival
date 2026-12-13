@@ -92,8 +92,10 @@ class NewsSectionController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            if (Storage::disk('public')->exists($news->image_url)) {
-                Storage::disk('public')->delete($news->image_url);
+            if ($news->image_url) {
+                if (Storage::disk('public')->exists($news->image_url)) {
+                    Storage::disk('public')->delete($news->image_url);
+                }
             }
             $validated['image_url'] = $validated['image']->store('news', 'public');
         } else {
@@ -128,8 +130,10 @@ class NewsSectionController extends Controller
             throw ValidationException::withMessages(['general' => 'News not found']);
         }
 
-        if (Storage::disk('public')->exists($news->image_url)) {
-            Storage::disk('public')->delete($news->image_url);
+        if ($news->image_url) {
+            if (Storage::disk('public')->exists($news->image_url)) {
+                Storage::disk('public')->delete($news->image_url);
+            }
         }
 
         $news->delete();
