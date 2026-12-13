@@ -10,6 +10,7 @@ import {
   ChartLineIcon,
   UserCircle2Icon,
   ListIcon,
+  LandmarkIcon,
 } from 'lucide-react';
 import * as React from 'react';
 import { NavMain } from '@/components/nav-main';
@@ -50,6 +51,11 @@ const dataForAdmin = {
     {
       title: 'Faculties',
       url: '/faculties',
+      icon: <LandmarkIcon />,
+    },
+    {
+      title: 'Vision & Missions',
+      url: '/vision',
       icon: <BookOpenTextIcon />,
     },
     {

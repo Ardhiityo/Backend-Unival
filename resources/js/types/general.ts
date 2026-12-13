@@ -28,6 +28,12 @@ export type Faculty = {
     image_url: string;
 };
 
+export type Vision = {
+    id: number;
+    description: string;
+    sub_description: string;
+};
+
 export type Service = {
     id: number;
     title: string;
@@ -106,6 +112,16 @@ export type FacultyManagementState =
     | {
         action: 'delete' | 'edit';
         faculty: Faculty;
+    }
+    | null;
+
+export type VisionManagementState =
+    | {
+        action: 'create';
+    }
+    | {
+        action: 'delete' | 'edit';
+        vision: Vision;
     }
     | null;
 

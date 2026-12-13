@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceSectionController;
 use App\Http\Controllers\StatisticSectionController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\VisionController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -26,6 +27,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/faculties', [FacultySectionController::class, 'store']);
     Route::patch('/faculties/{facultyId}', [FacultySectionController::class, 'update']);
     Route::delete('/faculties/{facultyId}', [FacultySectionController::class, 'destroy']);
+
+    Route::get('/vision', [VisionController::class, 'index']);
+    Route::get('/vision/create', [VisionController::class, 'create']);
+    Route::get('/vision/{visionId}/edit', [VisionController::class, 'edit']);
+    Route::post('/vision', [VisionController::class, 'store']);
+    Route::put('/vision/{facultyId}/edit', [VisionController::class, 'update']);
+    Route::delete('/vision/{facultyId}', [VisionController::class, 'destroy']);
 
     Route::get('/services', [ServiceSectionController::class, 'index']);
     Route::post('/services', [ServiceSectionController::class, 'store']);
