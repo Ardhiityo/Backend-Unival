@@ -30,9 +30,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/vision', [VisionController::class, 'index']);
     Route::get('/vision/create', [VisionController::class, 'create']);
-    Route::get('/vision/{visionId}/edit', [VisionController::class, 'edit']);
+    Route::get('/vision/{visionId}', [VisionController::class, 'edit']);
     Route::post('/vision', [VisionController::class, 'store']);
-    Route::put('/vision/{facultyId}/edit', [VisionController::class, 'update']);
+    Route::put('/vision/{facultyId}', [VisionController::class, 'update']);
     Route::delete('/vision/{facultyId}', [VisionController::class, 'destroy']);
 
     Route::get('/services', [ServiceSectionController::class, 'index']);

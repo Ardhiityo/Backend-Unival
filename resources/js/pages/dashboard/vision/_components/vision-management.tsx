@@ -46,8 +46,7 @@ export default function VisionManagement({ props }: { props: Props }) {
                             label: <ActionLabel type="edit" />,
                             variant: 'default',
                             type: 'button',
-                            action: () =>
-                                router.visit(`/vision/${item.id}/edit`),
+                            action: () => router.visit(`/vision/${item.id}`),
                         },
                         {
                             label: <ActionLabel type="delete" />,

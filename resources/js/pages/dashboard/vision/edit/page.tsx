@@ -45,7 +45,7 @@ export default function Page({ vision }: { vision: Vision }) {
     const onSubmit = (data: UpdateVisionForm) => {
         setPending(true);
         router.post(
-            `/vision/${vision.id}/edit`,
+            `/vision/${vision.id}`,
             {
                 ...data,
                 _method: 'PUT',
