@@ -99,6 +99,11 @@ export default function VisionManagement({ props }: { props: Props }) {
                     <Link href={'/vision/create'}>Add Vision</Link>
                 </Button>
             )}
+            {total > 0 && (
+                <Button className="w-fit self-end">
+                    <Link href={'/vision/missions'}>Missions</Link>
+                </Button>
+            )}
             <DataTable
                 headers={HEADER_TABLE_VISION}
                 data={data}

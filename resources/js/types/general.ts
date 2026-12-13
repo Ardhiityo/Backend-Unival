@@ -34,6 +34,13 @@ export type Vision = {
     sub_description: string;
 };
 
+export type Mission = {
+    id: number;
+    description: string;
+    sort_order: number;
+    title: string;
+};
+
 export type Service = {
     id: number;
     title: string;
@@ -122,6 +129,16 @@ export type VisionManagementState =
     | {
         action: 'delete' | 'edit';
         vision: Vision;
+    }
+    | null;
+
+export type MissionManagementState =
+    | {
+        action: 'create';
+    }
+    | {
+        action: 'delete' | 'edit';
+        mission: Mission;
     }
     | null;
 

@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacultySectionController;
 use App\Http\Controllers\HeroSectionController;
+use App\Http\Controllers\MissionController;
 use App\Http\Controllers\NewsSectionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceSectionController;
@@ -27,6 +28,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/faculties', [FacultySectionController::class, 'store']);
     Route::patch('/faculties/{facultyId}', [FacultySectionController::class, 'update']);
     Route::delete('/faculties/{facultyId}', [FacultySectionController::class, 'destroy']);
+
+    Route::get('/vision/missions', [MissionController::class, 'index']);
+    Route::post('/vision/missions', [MissionController::class, 'store']);
+    Route::put('/vision/missions/{missionId}', [MissionController::class, 'update']);
+    Route::delete('/vision/missions/{missionId}', [MissionController::class, 'destroy']);
 
     Route::get('/vision', [VisionController::class, 'index']);
     Route::get('/vision/create', [VisionController::class, 'create']);
