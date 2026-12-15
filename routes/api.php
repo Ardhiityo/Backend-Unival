@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AboutController;
 use App\Http\Controllers\Api\FacultySectionController;
 use App\Http\Controllers\Api\HeroSectionController;
 use App\Http\Controllers\Api\NewsSectionController;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 // })->middleware('auth:sanctum');
 
 Route::get('/vision-missions', [VisionMissionController::class, 'index']);
+Route::get('/abouts', [AboutController::class, 'index']);
 Route::get('/news', [NewsSectionController::class, 'index']);
 Route::get('/news/{slug}', [NewsSectionController::class, 'show']);
 Route::get('/faculties', [FacultySectionController::class, 'index']);

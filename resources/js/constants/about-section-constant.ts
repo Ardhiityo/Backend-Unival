@@ -2,9 +2,9 @@ export const HEADER_TABLE_ABOUT_SECTION = [
     'No',
     'Title',
     'Description',
+    'Founder',
     'Founded Year',
     'Years of Service',
-    'Founder',
     'Campus Area',
     '',
 ];
