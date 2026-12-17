@@ -11,6 +11,7 @@ import {
   UserCircle2Icon,
   ListIcon,
   LandmarkIcon,
+  PhoneCallIcon,
 } from 'lucide-react';
 import * as React from 'react';
 import { NavMain } from '@/components/nav-main';
@@ -62,6 +63,11 @@ const dataForAdmin = {
       title: 'Services',
       url: '/services',
       icon: <ListCollapseIcon />,
+    },
+    {
+      title: 'Contacts',
+      url: '/contacts',
+      icon: <PhoneCallIcon />,
     },
     {
       title: 'Hero Sections',

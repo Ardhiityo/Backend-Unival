@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\ContactSectionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacultySectionController;
 use App\Http\Controllers\HeroSectionController;
@@ -40,6 +41,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/vision', [VisionController::class, 'store']);
     Route::put('/vision/{facultyId}', [VisionController::class, 'update']);
     Route::delete('/vision/{facultyId}', [VisionController::class, 'destroy']);
+
+    Route::get('/contacts', [ContactSectionController::class, 'index']);
+    Route::post('/contacts', [ContactSectionController::class, 'store']);
+    Route::patch('/contacts/{contactId}', [ContactSectionController::class, 'update']);
+    Route::delete('/contacts/{contactId}', [ContactSectionController::class, 'destroy']);
 
     Route::get('/services', [ServiceSectionController::class, 'index']);
     Route::post('/services', [ServiceSectionController::class, 'store']);

@@ -48,6 +48,13 @@ export type Service = {
     url: string;
 };
 
+export type Contact = {
+    id: number;
+    email: string;
+    phone: string;
+    address: string;
+};
+
 export type Statistic = {
     id: number;
     title: string;
@@ -149,6 +156,16 @@ export type ServiceManagementState =
     | {
         action: 'delete' | 'edit';
         service: Service;
+    }
+    | null;
+
+export type ContactManagementState =
+    | {
+        action: 'create';
+    }
+    | {
+        action: 'delete' | 'edit';
+        contact: Contact;
     }
     | null;
 
