@@ -41,6 +41,12 @@ export type Mission = {
     title: string;
 };
 
+export type SocialMedia = {
+    id: number;
+    url: string;
+    name: string;
+};
+
 export type Service = {
     id: number;
     title: string;
@@ -146,6 +152,16 @@ export type MissionManagementState =
     | {
         action: 'delete' | 'edit';
         mission: Mission;
+    }
+    | null;
+
+export type SocialMediaManagementState =
+    | {
+        action: 'create';
+    }
+    | {
+        action: 'delete' | 'edit';
+        socialMedia: SocialMedia;
     }
     | null;
 

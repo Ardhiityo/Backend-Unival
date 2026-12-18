@@ -1,4 +1,4 @@
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
@@ -98,12 +98,19 @@ export default function ContactManagement({ props }: { props: Props }) {
 
     return (
         <>
-            <Button
-                className="w-fit self-end"
-                onClick={() => setSelectedAction({ action: 'create' })}
-            >
-                Add Contact
+            {total < 1 && (
+                <Button
+                    className="w-fit self-end"
+                    onClick={() => setSelectedAction({ action: 'create' })}
+                >
+                    Add Contact
+                </Button>
+            )}
+
+            <Button className="w-fit self-end">
+                <Link href={'/contacts/social-media'}>Social Media</Link>
             </Button>
+
             <DataTable
                 headers={HEADER_TABLE_CONTACTS}
                 data={data}

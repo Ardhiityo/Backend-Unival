@@ -12,6 +12,7 @@ use App\Http\Controllers\ServiceSectionController;
 use App\Http\Controllers\StatisticSectionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VisionController;
+use App\Http\Controllers\SocialMediaController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -29,6 +30,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/faculties', [FacultySectionController::class, 'store']);
     Route::patch('/faculties/{facultyId}', [FacultySectionController::class, 'update']);
     Route::delete('/faculties/{facultyId}', [FacultySectionController::class, 'destroy']);
+
+    Route::get('/contacts/social-media', [SocialMediaController::class, 'index']);
+    Route::post('/contacts/social-media', [SocialMediaController::class, 'store']);
+    Route::put('/contacts/social-media/{socialMediaId}', [SocialMediaController::class, 'update']);
+    Route::delete('/contacts/social-media/{socialMediaId}', [SocialMediaController::class, 'destroy']);
 
     Route::get('/vision/missions', [MissionController::class, 'index']);
     Route::post('/vision/missions', [MissionController::class, 'store']);
