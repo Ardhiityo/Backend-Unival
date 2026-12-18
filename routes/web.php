@@ -39,8 +39,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/vision/create', [VisionController::class, 'create']);
     Route::get('/vision/{visionId}', [VisionController::class, 'edit']);
     Route::post('/vision', [VisionController::class, 'store']);
-    Route::put('/vision/{facultyId}', [VisionController::class, 'update']);
-    Route::delete('/vision/{facultyId}', [VisionController::class, 'destroy']);
+    Route::put('/vision/{visionId}', [VisionController::class, 'update']);
+    Route::delete('/vision/{visionId}', [VisionController::class, 'destroy']);
 
     Route::get('/contacts', [ContactSectionController::class, 'index']);
     Route::post('/contacts', [ContactSectionController::class, 'store']);
@@ -54,8 +54,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/statistics', [StatisticSectionController::class, 'index']);
     Route::post('/statistics', [StatisticSectionController::class, 'store']);
-    Route::patch('/statistics/{serviceId}', [StatisticSectionController::class, 'update']);
-    Route::delete('/statistics/{serviceId}', [StatisticSectionController::class, 'destroy']);
+    Route::patch('/statistics/{statisticId}', [StatisticSectionController::class, 'update']);
+    Route::delete('/statistics/{statisticId}', [StatisticSectionController::class, 'destroy']);
 
     Route::get('/about-sections', [AboutController::class, 'index']);
     Route::get('/about-sections/create', [AboutController::class, 'create']);
@@ -72,10 +72,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/hero-sections/edit-image', [HeroSectionController::class, 'edit_image']);
     Route::get('/hero-sections/edit-label', [HeroSectionController::class, 'edit_label']);
     Route::post('/hero-sections', [HeroSectionController::class, 'store']);
-    Route::patch('/hero-sections/{serviceId}/edit-image', [HeroSectionController::class, 'update_hero_image']);
-    Route::patch('/hero-sections/{serviceId}/edit-label', [HeroSectionController::class, 'update_label']);
-    Route::patch('/hero-sections/{serviceId}', [HeroSectionController::class, 'update']);
-    Route::delete('/hero-sections/{serviceId}', [HeroSectionController::class, 'destroy']);
+    Route::patch('/hero-sections/{heroSectionId}/edit-image', [HeroSectionController::class, 'update_hero_image']);
+    Route::patch('/hero-sections/{heroSectionId}/edit-label', [HeroSectionController::class, 'update_label']);
+    Route::patch('/hero-sections/{heroSectionId}', [HeroSectionController::class, 'update']);
+    Route::delete('/hero-sections/{heroSectionId}', [HeroSectionController::class, 'destroy']);
 
     Route::get('/users', [UserController::class, 'index']);
     Route::post('/users', [UserController::class, 'store']);

@@ -61,11 +61,6 @@ class NewsSectionController extends Controller
         return back();
     }
 
-    public function show(NewsSection $newsSection)
-    {
-        return inertia('dashboard/news/edit/page');
-    }
-
     public function edit(int $newsId)
     {
         $news = NewsSection::find($newsId);
