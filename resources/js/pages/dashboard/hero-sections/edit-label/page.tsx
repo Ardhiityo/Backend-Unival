@@ -2,7 +2,7 @@ import { Head, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { HEADER_TABLE_HERO_SECTION_LABEL } from '@/constants/hero-section-constant';
 import { useDataTable } from '@/hooks/use-data-table';
 import DashboardLayout from '@/pages/layouts/dashboard-layout';
@@ -49,7 +49,7 @@ export default function Page(props: Props) {
                 <span className="text-wrap">
                     {item.description_label_bottom_image ?? '-'}
                 </span>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

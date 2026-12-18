@@ -2,7 +2,7 @@ import { Link, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { Button } from '@/components/ui/button';
 import { HEADER_TABLE_ABOUT_SECTION } from '@/constants/about-section-constant';
 import { useDataTable } from '@/hooks/use-data-table';
@@ -41,7 +41,7 @@ export default function AboutSectionManagement({ props }: { props: Props }) {
                 <p className='text-wrap text-center'>{item.founded_year}</p>,
                 <p className='text-wrap text-center'>{item.years_of_service}</p>,
                 <p className='text-wrap text-center'>{item.campus_area}</p>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

@@ -2,7 +2,7 @@ import { router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { Button } from '@/components/ui/button';
 import { HEADER_TABLE_USERS } from '@/constants/user-constant';
 import { useDataTable } from '@/hooks/use-data-table';
@@ -42,7 +42,7 @@ export default function UserManagement({ props }: { props: Props }) {
                 <span className="text-wrap">
                     {item.role.charAt(0).toUpperCase() + item.role.slice(1)}
                 </span>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

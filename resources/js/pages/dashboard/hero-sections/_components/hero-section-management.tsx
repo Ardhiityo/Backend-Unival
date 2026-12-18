@@ -2,7 +2,7 @@ import { Link, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { Button } from '@/components/ui/button';
 import { HEADER_TABLE_HERO_SECTION } from '@/constants/hero-section-constant';
 import { useDataTable } from '@/hooks/use-data-table';
@@ -43,7 +43,7 @@ export default function HeroSectionManagement({ props }: { props: Props }) {
                 <span className="text-wrap">{item.accreditation}</span>,
                 <p className='text-center'>{item.total_industry_partner}</p>,
                 <p className='text-center'>{item.total_number_of_graduate}</p>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

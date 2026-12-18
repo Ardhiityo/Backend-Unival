@@ -2,7 +2,7 @@ import { Link, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { Button } from '@/components/ui/button';
 import { HEADER_TABLE_VISION } from '@/constants/vision-constant';
 import { useDataTable } from '@/hooks/use-data-table';
@@ -40,7 +40,7 @@ export default function VisionManagement({ props }: { props: Props }) {
                     dangerouslySetInnerHTML={{ __html: item.description }}
                 />,
                 <span className="text-wrap">{item.sub_description}</span>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

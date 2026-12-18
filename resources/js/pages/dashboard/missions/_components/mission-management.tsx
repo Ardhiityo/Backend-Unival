@@ -2,7 +2,7 @@ import { router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { Button } from '@/components/ui/button';
 import { HEADER_TABLE_MISSION } from '@/constants/mission-constant';
 import { useDataTable } from '@/hooks/use-data-table';
@@ -40,7 +40,7 @@ export default function MissionManagement({ props }: { props: Props }) {
                 <span className="text-wrap">{item.title}</span>,
                 <span className="text-wrap">{item.description}</span>,
                 <p className="text-center text-wrap">{item.sort_order}</p>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

@@ -2,7 +2,7 @@ import { router } from "@inertiajs/react";
 import { useMemo, useState } from "react";
 import ActionLabel from "@/components/common/action-label";
 import DataTable from "@/components/common/data-table";
-import DropwdownAction from "@/components/common/dropdown-action";
+import DropdownAction from "@/components/common/dropdown-action";
 import { Button } from "@/components/ui/button";
 import { HEADER_TABLE_SERVICES } from "@/constants/service-constant";
 import { useDataTable } from "@/hooks/use-data-table";
@@ -41,7 +41,7 @@ export default function ServiceManagement({ props }: { props: Props }) {
                 currentLimit * (currentPage - 1) + index + 1,
                 <span className="text-wrap">{item.title}</span>,
                 <span className="text-wrap">{item.description}</span>,
-                <DropwdownAction
+                <DropdownAction
                     menus={[
                         {
                             label: <ActionLabel type="edit" />,

@@ -19,7 +19,7 @@ type DropdownActionProps = {
     }[];
 };
 
-const DropwdownAction = ({ menus }: DropdownActionProps) => {
+const DropdownAction = ({ menus }: DropdownActionProps) => {
     return (
         <>
             <DropdownMenu>
@@ -47,4 +47,4 @@ const DropwdownAction = ({ menus }: DropdownActionProps) => {
     );
 };
 
-export default DropwdownAction;
+export default DropdownAction;

@@ -4,7 +4,7 @@ import { BadgeCheckIcon, BookmarkIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import ActionLabel from '@/components/common/action-label';
 import DataTable from '@/components/common/data-table';
-import DropwdownAction from '@/components/common/dropdown-action';
+import DropdownAction from '@/components/common/dropdown-action';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
@@ -64,7 +64,7 @@ export default function NewsManagement({ props }: { props: Props }) {
                         Draft
                     </Badge>
                 ),
-                <DropwdownAction
+                <DropdownAction
                     menus={
                         user.role === Role.admin
                             ? [
