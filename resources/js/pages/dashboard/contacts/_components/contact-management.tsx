@@ -98,18 +98,19 @@ export default function ContactManagement({ props }: { props: Props }) {
 
     return (
         <>
-            {total < 1 && (
-                <Button
-                    className="w-fit self-end"
-                    onClick={() => setSelectedAction({ action: 'create' })}
-                >
-                    Add Contact
+            <section className="flex gap-4 justify-end">
+                {total < 1 && (
+                    <Button
+                        className="w-fit self-end"
+                        onClick={() => setSelectedAction({ action: 'create' })}
+                    >
+                        Add Contact
+                    </Button>
+                )}
+                <Button className="w-fit self-end">
+                    <Link href={'/contacts/social-media'}>Social Media</Link>
                 </Button>
-            )}
-
-            <Button className="w-fit self-end">
-                <Link href={'/contacts/social-media'}>Social Media</Link>
-            </Button>
+            </section>
 
             <DataTable
                 headers={HEADER_TABLE_CONTACTS}
