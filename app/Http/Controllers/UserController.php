@@ -12,6 +12,15 @@ use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
+    public function check_authentication()
+    {
+        if (Auth::check()) {
+            return redirect('/dashboard');
+        } else {
+            return redirect('/login');
+        }
+    }
+
     public function index(Request $request)
     {
         $page = $request->query('page', 1);
@@ -38,13 +47,13 @@ class UserController extends Controller
     {
         $user = User::find($userId);
 
-        if (! $user) {
+        if (!$user) {
             throw ValidationException::withMessages(['general' => 'User not found']);
         }
 
         $validated = $request->validated();
 
-        if (! empty($validated['password'])) {
+        if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
             $validated['password'] = $user->password;
@@ -59,7 +68,7 @@ class UserController extends Controller
     {
         $user = User::find($userId);
 
-        if (! $user) {
+        if (!$user) {
             throw ValidationException::withMessages(['general' => 'User not found']);
         }
 

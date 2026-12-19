@@ -15,8 +15,10 @@ use App\Http\Controllers\VisionController;
 use App\Http\Controllers\SocialMediaController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', [UserController::class, 'check_authentication']);
+
 Route::middleware('auth')->group(function () {
-    Route::get('/', [DashboardController::class, 'index']);
+    Route::get('/dashboard', [DashboardController::class, 'index']);
 
     Route::get('/news', [NewsSectionController::class, 'index']);
     Route::get('/news/create', [NewsSectionController::class, 'create']);
