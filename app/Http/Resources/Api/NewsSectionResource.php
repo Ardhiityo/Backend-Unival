@@ -22,7 +22,6 @@ class NewsSectionResource extends JsonResource
         }
 
         return [
-            'id' => $this->id,
             'title' => $this->title,
             'slug' => $this->slug,
             'date' => Carbon::parse($this->date)->translatedFormat('j F Y'),

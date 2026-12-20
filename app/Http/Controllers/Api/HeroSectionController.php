@@ -10,8 +10,8 @@ class HeroSectionController extends Controller
 {
     public function index()
     {
-        $hero_sections = HeroSection::all();
+        $hero_sections = HeroSection::first();
 
-        return HeroSectionResource::collection($hero_sections);
+        return new  HeroSectionResource($hero_sections);
     }
 }
